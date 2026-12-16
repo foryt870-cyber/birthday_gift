@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Happy Birthday, Jayanti 🎂</title>
+<meta name="description" content="A birthday notebook, written with a lot of gratitude.">
+<meta property="og:title" content="Happy Birthday, Jayanti 🎂">
+<meta property="og:description" content="Open the notebook. Contains feelings.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Mulish:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f4f7fc;--paper2:#e8eefa;--ink:#1d3a8f;--text:#27304a;--muted:#5d6a8c;--rule:#c5d3ee;--red:#d93a3f;--redsoft:#f2a7aa;--hl:#ffe66b;--cover:#1c2f6e;--label:#fffdf6;--labelink:#1c2f6e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#1b2926;--paper2:#14201e;--ink:#f3eedc;--text:#e3e7dd;--muted:#a9b9ae;--rule:rgba(255,255,255,.14);--red:#ff9aae;--redsoft:rgba(255,154,174,.4);--hl:rgba(247,214,90,.35);--cover:#0f1a2e;--label:#e9e4d0;--labelink:#14224a;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#1b2926;--paper2:#14201e;--ink:#f3eedc;--text:#e3e7dd;--muted:#a9b9ae;--rule:rgba(255,255,255,.14);--red:#ff9aae;--redsoft:rgba(255,154,174,.4);--hl:rgba(247,214,90,.35);--cover:#0f1a2e;--label:#e9e4d0;--labelink:#14224a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background-color:var(--paper);background-image:linear-gradient(180deg,var(--paper),var(--paper2));color:var(--text);font:400 1.05rem/1.7 Mulish,system-ui,sans-serif;overflow-x:hidden}
+main{max-width:40rem;margin:0 auto;padding:0 1.25rem 3rem}
+section{padding:3rem 0}
+h1{font:700 clamp(2.3rem,10vw,4rem)/1.1 Kalam,cursive;color:var(--ink);margin:1rem 0 .6rem}
+h2{font:700 1.7rem/1.25 Kalam,cursive;color:var(--ink);margin:0 0 1rem}
+.lead{font-size:1.15rem;margin:0 0 1rem}
+.c{text-align:center}
+mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.btn{font:700 1.1rem Kalam,cursive;background:var(--ink);color:var(--paper);border:0;border-radius:.6rem;padding:.55rem 1.3rem;cursor:pointer}
+.btn.small{font-size:.95rem;padding:.35rem .9rem;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+#cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+#gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:calc(env(safe-area-inset-top,0px) + 1.2rem) 1.2rem calc(env(safe-area-inset-bottom,0px) + 1.2rem);background:var(--paper);transition:opacity .7s,visibility .7s}
+#gate.gone{opacity:0;visibility:hidden}
+.cover{width:min(22rem,100%);background:var(--cover);border-radius:.4rem 1.2rem 1.2rem .4rem;border-left:.9rem solid rgba(0,0,0,.35);padding:2.2rem 1.4rem;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.label{background:var(--label);color:var(--labelink);border-radius:.4rem;padding:.9rem 1.1rem;text-align:left;font:400 1.15rem/1.9 Kalam,cursive}
+.label p{margin:0}
+.warn{color:var(--label);font:400 1.05rem Kalam,cursive;margin:1.4rem 0 1rem}
+.cover .btn{background:var(--label);color:var(--labelink)}
+#mus{position:fixed;top:0;right:0;z-index:20;display:none;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 0 0}
+body.open #mus{display:block}
+.ring{width:8.5rem;height:auto;display:block;overflow:visible}
+.ring path,.ring line{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ring .heart{fill:var(--red);stroke:none;opacity:0;transition:opacity .8s 1.5s}
+body.open .ring .heart{opacity:1}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s ease .3s}
+body.open .draw{stroke-dashoffset:0}
+.stamp{display:inline-block;color:var(--red);font:700 1.2rem Kalam,cursive;border:2px solid var(--red);border-radius:.5rem;padding:.2rem .8rem;transform:rotate(-2deg);margin-top:.8rem}
+#cake{display:block;width:min(15rem,70%);margin:0 auto 1rem;cursor:pointer;overflow:visible;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#cake .candle{fill:var(--red);stroke:none}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:fl .45s ease-in-out infinite alternate;transition:opacity .3s}
+@keyframes fl{to{transform:scale(1.12,.92) rotate(4deg)}}
+.smoke{opacity:0;transition:opacity .4s}
+#cake.off .flame{opacity:0}
+#cake.off .smoke{opacity:.6}
+.rxn{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.6rem 1.2rem;font:400 1.3rem/1.4 Kalam,cursive;color:var(--ink);margin:1.4rem 0}
+.arrow{display:flex;flex-direction:column;align-items:center}
+.arrow i{font-style:normal;font-size:1rem;color:var(--red)}
+.arrow b{font-size:2.2rem;line-height:1}
+.note{color:var(--red);font:400 1.2rem/1.5 Kalam,cursive;transform:rotate(-1.5deg);margin:1.2rem 0 0}
+ul.ok{list-style:none;padding:0;margin:0}
+ul.ok li{position:relative;padding-left:2rem;margin:0 0 1rem}
+ul.ok li::before{content:"✓";position:absolute;left:0;top:-.15rem;color:var(--red);font:700 1.5rem Kalam,cursive}
+.letter{position:relative;font:400 1.3rem/2rem Kalam,cursive;color:var(--text);padding:2rem 1rem 0 clamp(2.4rem,9vw,3.6rem);background-image:repeating-linear-gradient(transparent 0 calc(2rem - 1px),var(--rule) calc(2rem - 1px) 2rem);border-radius:.3rem}
+.letter::before{content:"";position:absolute;top:0;bottom:0;left:clamp(1.6rem,6vw,2.6rem);border-left:2px solid var(--redsoft)}
+.letter p{margin:0 0 2rem}
+.ps{color:var(--muted);font:400 1.1rem Kalam,cursive;margin-top:1.5rem}
+ol.plan{list-style:none;counter-reset:s;padding:0;margin:1.2rem 0}
+ol.plan li{counter-increment:s;position:relative;padding-left:2.7rem;margin:0 0 1.1rem}
+ol.plan li::before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.9rem;height:1.9rem;border:2px solid var(--red);border-radius:50%;color:var(--red);font:700 1.1rem/1.65rem Kalam,cursive;text-align:center}
+.rsvp{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.2rem 0 .5rem}
+.btn.alt{display:inline-block;background:transparent;color:var(--ink);border:2px solid var(--ink);text-decoration:none}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="cf"></canvas>
+
+<div id="gate">
+  <div class="cover">
+    <div class="label">
+      <p>Subject: Organic Chemistry (and life)</p>
+      <p>Teacher: Jayanti</p>
+      <p>Student: the one with the most doubts</p>
+    </div>
+    <p class="warn">Handle with care. Contains feelings.</p>
+    <button class="btn" id="open">Open the notebook</button>
+  </div>
+</div>
+
+<div id="mus"><button class="btn small" id="mb">Play tune</button></div>
+
+<main>
+  <section>
+    <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+      <path class="draw" pathLength="1" d="M60 10L103.3 35L103.3 85L60 110L16.7 85L16.7 35Z"/>
+      <line class="draw" pathLength="1" x1="60" y1="22" x2="92.9" y2="41"/>
+      <line class="draw" pathLength="1" x1="92.9" y1="79" x2="60" y2="98"/>
+      <line class="draw" pathLength="1" x1="27.1" y1="79" x2="27.1" y2="41"/>
+      <path class="heart" d="M60 78C46 68 44 56 52 52C56 50 60 53 60 57C60 53 64 50 68 52C76 56 74 68 60 78Z"/>
+    </svg>
+    <h1>Happy Birthday, Jayanti</h1>
+    <p class="lead">17 December. A small gift from the student who asked you the most doubts, and still isn’t done.</p>
+    <span class="stamp">Teacher’s report: 10/10. No corrections needed.</span>
+  </section>
+
+  <section class="c">
+    <h2>First, make a wish</h2>
+    <svg id="cake" viewBox="0 0 200 170" role="button" tabindex="0" aria-label="Blow out the candle">
+      <path d="M20 154h160"/>
+      <rect x="30" y="114" width="140" height="40" rx="6"/>
+      <rect x="55" y="80" width="90" height="34" rx="6"/>
+      <path d="M30 128q10 12 20 0t20 0t20 0t20 0t20 0t20 0t20 0"/>
+      <path d="M55 92q9 10 18 0t18 0t18 0t18 0"/>
+      <rect class="candle" x="96" y="50" width="8" height="30" rx="2"/>
+      <path d="M100 50v-6"/>
+      <g class="flame">
+        <path d="M100 18c9 9 9 17 0 24-9-7-9-15 0-24z" fill="#ffb703" stroke="none"/>
+        <path d="M100 28c4 5 4 8 0 10-4-2-4-5 0-10z" fill="#fff3bf" stroke="none"/>
+      </g>
+      <path class="smoke" d="M100 38c-5-6 5-10 0-16s5-8 0-12"/>
+    </svg>
+    <p id="wish">Tap the candle to blow it out.</p>
+  </section>
+
+  <section>
+    <h2>My favourite reaction</h2>
+    <p>Every chemistry student learns about the catalyst: it lowers the energy barrier and walks away unchanged.</p>
+    <div class="rxn" role="img" aria-label="Me with an organic chemistry doubt, with Jayanti as catalyst, becomes me with clarity">
+      <span>Me 😵‍💫 + OC doubt</span>
+      <span class="arrow"><i>You 😉</i><b>⟶</b><i>every single time</i></span>
+      <span>Me 😎 + clarity</span>
+    </div>
+    <p>The textbook is half right. You lowered every barrier I had, in organic chemistry and well outside it. <mark>But whoever wrote “unchanged” never met you</mark>, because I’m a different person for having known you.</p>
+    <p class="note">Catalyst confirmed. Please do not remove from the reaction.</p>
+  </section>
+
+  <section>
+    <h2>Not in the syllabus, but I learned it from you</h2>
+    <ul class="ok">
+      <li><mark>Patience.</mark> The same doubt for the fifth time, and still the same calm voice.</li>
+      <li><mark>Calm.</mark> Panic has never balanced an equation, and you made that easy to believe.</li>
+      <li><mark>Laughing at myself.</mark> Take the work seriously and yourself a little less so.</li>
+      <li><mark>Belief.</mark> You believed in me a few steps before I did, and that was enough to catch up.</li>
+    </ul>
+    <p class="note">Bonus lesson: your jokes. Still unmatched.</p>
+  </section>
+
+  <section>
+    <h2>A letter, since you taught me to show my working</h2>
+    <div class="letter">
+      <p>Dear Jayanti,</p>
+      <p>Happy Birthday! I’d call you Ma’am to be proper, but that only captures a slight part of your contribution in my life.
+          using that will do injustice to you.</p>
+      <p>You walked into my JEE days as the person who would clear my OC doubts. You stayed as the person who cleared so much more. Whenever I was stuck, in a mechanism or in life, you had the right words and the right hint to go with them. You never made me feel small for asking, and I asked a lot.</p>
+      <p>Somewhere between the arrows and the electrons you became one of my favourite people. I won’t get dramatic, because you’d tease me for it. But if you ever wondered whether I value you: I do, more than any rank or score.</p>
+      <p>Fair warning, I still haven't ran out of questions; only now they are about life lol. Some things never change.</p>
+      <p>Thank you for being you. May this year be as kind to you as you’ve always been to everyone around you.</p>
+      <p>Always your student<span id="me"></span> 💛</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Permission slip: field trip to Jammu</h2>
+    <p>You spent years making my doubts disappear. Now let me return the favour with a tour of my college, IIT Jammu, and a few of my favourite corners of Jammu. Consider this an official invitation from a student who promises to behave. Mostly.</p>
+    <!-- EDIT: swap in your own favourite places below -->
+    <ol class="plan">
+      <li><b>The IIT Jammu tour.</b> Lecture halls, labs, the hostel and the mess, where you get to rate the food. Plus a proper look at the place where your lessons finally paid off.</li>
+      <li><b>Jammu city.</b> Raghunath Temple, Bahu Fort and its garden, Mubarak Mandi Palace, and kaladi kulcha for the full local experience.</li>
+      <li><b>A little further out.</b> Mansar Lake or Patnitop, if the weather and time are on our side.</li>
+    </ol>
+    <p class="note">Student-teacher ratio on this trip: 1:1. Doubts welcome.</p>
+  </section>
+
+  <section>
+    <h2>And then, a party</h2>
+    <p>Obviously there will be a party. Cake, chai, loud music and one chemistry joke per person (yours will be the best, I’m just warning the others). I’m looking forward to it more than I ever looked forward to a result.</p>
+    <p><mark>Dress code:</mark> sneakers for the tour, party mood for the evening.</p>
+    <p class="lead">So, Jayanti, are you in?</p>
+    <div class="rsvp">
+      <button class="btn" id="yes">I’m in 🎉</button>
+      <button class="btn alt" id="think">Let me think</button>
+    </div>
+    <p id="reply" class="note" aria-live="polite"></p>
+    <a id="wa" class="btn alt" hidden target="_blank" rel="noopener">Send my answer on WhatsApp</a>
+  </section>
+
+  <section class="c">
+    <p class="lead">Thank you for every doubt you cleared, and every laugh you slipped in while doing it.</p>
+    <button class="btn" id="again">Throw more confetti</button>
+    <p class="ps">P.S. There’s no test on this page. Full marks either way.</p>
+  </section>
+</main>
+
+<script>
+/* EDIT THESE TWO VALUES (see README). whatsapp format: country code + number, no plus or spaces, e.g. 919876543210 */
+const CONFIG={yourName:"Nazar",whatsapp:"919122633207"};
+(()=>{
+const $=i=>document.getElementById(i);
+const cv=$("cf"),cx=cv.getContext("2d");
+let P=[],run=false;
+function fit(){cv.width=innerWidth;cv.height=innerHeight}
+fit();addEventListener("resize",fit);
+const COL=["#d93a3f","#3b5bdb","#ffd43b","#2f9e6b","#ff8fa3","#ffffff"];
+function burst(x,y,n){
+  for(let i=0;i<n;i++){const a=Math.random()*6.283,s=3+Math.random()*9;
+    P.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-6,w:5+Math.random()*6,c:COL[i%6],l:80+Math.random()*70,r:Math.random()*6})}
+  if(!run){run=true;tick()}
+}
+function tick(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  P=P.filter(p=>p.l>0);
+  for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vy+=.24;p.vx*=.99;p.l--;p.r+=.2;
+    cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.globalAlpha=Math.min(1,p.l/30);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.w/4,p.w,p.w/2);cx.restore()}
+  if(P.length)requestAnimationFrame(tick);else{run=false;cx.clearRect(0,0,cv.width,cv.height)}
+}
+
+const F={G:392,A:440,B:493.88,C:523.25,D:587.33,E:659.25,F:698.46,H:783.99};
+const T="G.75 G.25 A1 G1 C1 B2 G.75 G.25 A1 G1 D1 C2 G.75 G.25 H1 E1 C1 B1 A2 F.75 F.25 E1 C1 D1 C2".split(" ").map(s=>[F[s[0]],+s.slice(1)]);
+let ac,mg,tm;const mb=$("mb");
+function stop(){if(mg){mg.disconnect();mg=null}clearTimeout(tm);mb.textContent="Play tune"}
+function play(){
+  stop();
+  try{
+    ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();
+    mg=ac.createGain();mg.connect(ac.destination);
+    let t=ac.currentTime+.1;const b=.52;
+    for(const[f,d]of T){const o=ac.createOscillator(),g=ac.createGain();
+      o.type="triangle";o.frequency.value=f;
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.2,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+d*b);
+      o.connect(g);g.connect(mg);o.start(t);o.stop(t+d*b+.05);t+=d*b}
+    tm=setTimeout(stop,(t-ac.currentTime)*1000);mb.textContent="Stop tune";
+  }catch(e){}
+}
+mb.onclick=()=>mg?stop():play();
+
+$("open").onclick=()=>{
+  $("gate").classList.add("gone");document.body.classList.add("open");scrollTo(0,0);
+  burst(innerWidth/2,innerHeight/2.3,160);
+  setTimeout(()=>burst(innerWidth*.2,innerHeight*.4,70),450);
+  setTimeout(()=>burst(innerWidth*.8,innerHeight*.4,70),800);
+  play();
+};
+
+const ck=$("cake"),wi=$("wish");
+function blow(){
+  const off=ck.classList.toggle("off");
+  wi.textContent=off?"Wish made. I won’t ask what it was, but if it involves cake, I’m available.":"Tap the candle to blow it out.";
+  if(off){const r=ck.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/3,110)}
+}
+ck.onclick=blow;
+ck.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();blow()}};
+
+if(CONFIG.yourName)$("me").textContent=", "+CONFIG.yourName;
+const rp=$("reply"),wa=$("wa");
+$("yes").onclick=()=>{
+  rp.textContent="Official note for the register: Jayanti has accepted the invitation. No cancelling without a valid medical certificate.";
+  burst(innerWidth/2,innerHeight*.6,140);
+  if(CONFIG.whatsapp){wa.href="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent("I opened the notebook. I’m in! 🎉");wa.hidden=false}
+};
+$("think").onclick=()=>{
+  rp.textContent="Take all the time you need. This invitation doesn’t expire. It just waits patiently, like a reaction waiting for its catalyst.";
+  wa.hidden=true;
+};
+
+$("again").onclick=()=>{burst(innerWidth*.25,innerHeight*.6,90);burst(innerWidth*.75,innerHeight*.6,90)};
+})();
+</script>
+</body>
+</html>
